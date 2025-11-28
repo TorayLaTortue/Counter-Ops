@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CounterOps – Digital Add-On</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ============================
+     HOME SCREEN
+     ============================ -->
+<div class="screen active" id="homeScreen">
+
+    <img src="CounterOps.png" class="logo-home">
+
+    <div class="menu-container">
+        <button class="menu-btn" onclick="goTo('setupScreen')">▶ Play</button>
+        <button class="menu-btn" onclick="goTo('glossaryScreen')">📘 Glossary</button>
+        <button class="menu-btn" onclick="goTo('rulesScreen')">📄 Rules</button>
+    </div>
+</div>
+
+
+<!-- ============================
+     SETUP SCREEN
+     ============================ -->
+<div class="screen" id="setupScreen">
+    <button class="back-btn" onclick="goTo('homeScreen')">← Back</button>
+
+    <h2 class="setup-title">Game Setup</h2>
+
+    <div class="setup-box">
+        <label>Number of Players</label>
+        <select id="playerCount" onchange="generateNameInputs()">
+            <option value="3">3 players</option>
+            <option value="4">4 players</option>
+            <option value="5">5 players</option>
+            <option value="6">6 players</option>
+        </select>
+    </div>
+
+    <div class="setup-box">
+        <label>Player Names</label>
+        <div id="nameInputs"></div>
+    </div>
+
+    <div class="setup-box">
+        <label>Starting Integrity Points</label>
+        <select id="startPoints">
+            <option value="3">3 Points</option>
+            <option value="5" selected>5 Points</option>
+            <option value="8">8 Points</option>
+        </select>
+    </div>
+
+    <button class="start-btn big-start-btn" onclick="startGame()">Start Game</button>
+</div>
+
+
+<!-- ============================
+     GLOSSARY SCREEN
+     ============================ -->
+<div class="screen" id="glossaryScreen">
+    <button class="back-btn" onclick="goTo('homeScreen')">← Back</button>
+    <h2>Glossary</h2>
+
+    <div class="glossary-section">
+        <h3>Attacks</h3>
+        <div id="glossaryAttacks"></div>
+    </div>
+
+    <div class="glossary-section">
+        <h3>Defenses</h3>
+        <div id="glossaryDefenses"></div>
+    </div>
+
+    <div class="glossary-section">
+        <h3>Special Cards</h3>
+        <div id="glossarySpecials"></div>
+    </div>
+</div>
+
+
+<!-- ============================
+     RULES SCREEN
+     ============================ -->
+<div class="screen" id="rulesScreen">
+    <button class="back-btn" onclick="goTo('homeScreen')">← Back</button>
+
+    <h2>CounterOps – Rules</h2>
+
+    <div class="rules-box">
+
+        <h3>🎯 Objective</h3>
+        <p>Keep your Integrity Points above zero. Last player standing wins.</p>
+
+        <h3>👥 Players</h3>
+        <p>3 to 6 players</p>
+
+        <h3>🃏 Deck</h3>
+        <ul>
+            <li>30 Attack Cards (10 types × 3 copies)</li>
+            <li>30 Defense Cards (10 types × 3 copies)</li>
+            <li>8 Special Cards</li>
+        </ul>
+
+        <h3>⚔️ Gameplay</h3>
+        <ol>
+            <li>All players play simultaneously.</li>
+            <li>Countdown: “3, 2, 1, PLAY!”</li>
+            <li>Everyone reveals 1 card: Attack, Special, or discard.</li>
+            <li>Defend attacks with matching defenses or lose 1 point.</li>
+            <li>Draw back to 5 cards at end of turn.</li>
+        </ol>
+
+        <h3>🛡 Multi-Attack Defense Rule</h3>
+        <p>If 2 attacks share the same defense → 1 defense card blocks both.</p>
+        <p>If they do NOT share a defense → you must play 2 different defenses.</p>
+
+        <h3>🏆 Winning</h3>
+        <p>At 0 points you are eliminated. Last survivor wins.</p>
+
+    </div>
+</div>
+
+
+
+<!-- ============================
+     GAME PANEL
+     ============================ -->
+<div class="screen" id="gameScreen">
+    <button class="back-btn" onclick="goTo('setupScreen')">← Back</button>
+    <h1 class="game-title">COUNTEROPS</h1>
+    <div id="players"></div>
+</div>
+
+
+<!-- ============================
+     END SCREEN
+     ============================ -->
+<div class="screen" id="endScreen">
+    <h1 class="winner-title">Winner!</h1>
+    <div id="winnerCard"></div>
+
+    <h2>Final Ranking</h2>
+    <div id="ranking"></div>
+
+    <button class="menu-btn" onclick="goTo('homeScreen')">Return to Menu</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
